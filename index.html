@@ -50,7 +50,6 @@ button { cursor: pointer; }
 .protobar select { font-size: 13px; padding: 4px 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; }
 .shell { transition: padding-right .2s ease; }
 .app { max-width: 520px; margin: 0 auto; padding-bottom: 128px; }
-.app:not(:has(> .intro)) { padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
 
 /* Brand */
 .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.03em; color: var(--ink); }
@@ -164,7 +163,7 @@ details.why[open] summary::after { transform: rotate(45deg); }
 details.why .body { padding: 0 0 16px; display: grid; gap: 10px; font-size: 15px; }
 details.why ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 details.why li::marker { color: var(--orchid); }
-.phase-list { display: grid; grid-template-columns: minmax(0, 1fr); }
+.phase { margin-top: 28px; }
 .phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); position: relative; }
 .phase-head h3 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .phase-head .tiny { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--muted); text-align: right; }
@@ -690,7 +689,7 @@ details.why summary { gap: 12px; }
 /* M6. Workload warning */
 .risk-text { color: var(--risk); font-weight: 600; }
 /* M8. Long project names wrap to two lines on phones instead of being cut */
-@media (max-width: 599px) { .ph-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 20px; line-height: 1.2; } .ph-bar { align-items: flex-start; } .ph-bar .chip-status { margin-top: 2px; } }
+@media (max-width: 599px) { .ph-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 20px; line-height: 1.2; } }
 /* M10. More of the chart shows on phones */
 @media (max-width: 599px) { .g-name { width: 112px; } }
 /* M11. Cost of adding: days, and the overrun if any, stacked at the row's end */
