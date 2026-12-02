@@ -743,8 +743,8 @@ details.why summary { gap: 12px; }
 /* Phase rows never widen the page on narrow phones */
 .phase-list { grid-template-columns: minmax(0, 1fr); }
 
-/* "I'm not sure" sits centred under the choices on every intake step on phones, so it never jumps sides */
-@media (max-width: 599px) { [data-action="notsure"] { display: block; justify-self: center !important; margin-inline: auto; } }
+/* "I'm not sure" sits left-aligned under the choices on every intake and Sharpen step, at every width, so it never jumps sides */
+[data-action="notsure"] { display: block; justify-self: start !important; align-self: flex-start; margin-inline: 0 auto; text-align: left; }
 </style>
 
 <div class="protobar" role="navigation" aria-label="Prototype">
