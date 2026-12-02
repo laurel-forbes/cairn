@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f5f8">
 <meta property="og:title" content="Cairn · Interactive prototype">
 <meta property="og:description" content="Plan the right design work for the time you have. Designed and built by Laurel Forbes with Claude Code, Mobbin MCP and Webflow MCP.">
-<style>/* Portfolio build: a real product, so no prototype screen picker; always light */ .protobar { display: none !important; } :root { color-scheme: light; }</style>
+<style>/* Portfolio build: a real product, so no prototype screen picker; always light */ .protobar { display: none !important; } :root { color-scheme: light; } /* With no screen picker above it, every screen but the intro needs room at the top */ .app:not(:has(> .intro)) { padding-top: calc(24px + env(safe-area-inset-top, 0px)); }</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Roboto:wght@500&family=Geist+Mono:wght@400;500&display=swap">
 </head>
@@ -739,6 +739,12 @@ details.why summary { gap: 12px; }
   .footer-cta { padding-top: 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .d-foot { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Phase rows never widen the page on narrow phones */
+.phase-list { grid-template-columns: minmax(0, 1fr); }
+
+/* "I'm not sure" sits centred under the choices on every intake step on phones, so it never jumps sides */
+@media (max-width: 599px) { [data-action="notsure"] { display: block; justify-self: center !important; margin-inline: auto; } }
 </style>
 
 <div class="protobar" role="navigation" aria-label="Prototype">
